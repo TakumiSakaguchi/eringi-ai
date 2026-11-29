@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#fff8ed">
+
+    <title>仲良しエリンギAI</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- p5.js -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+
+    <!-- ONNX Runtime Web -->
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+
+	<!-- Cloudflare Turnstile -->
+	<script
+		src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+		async
+		defer>
+	</script>
+
+</head>
+
+<body>
+
+    <main>
+
+        <header>
+
+            <div class="logo">🍄 🤎 🍄</div>
+
+            <h1>仲良しエリンギAI</h1>
+
+            <p class="subtitle">
+                きのこにも、きっと相性がある。
+            </p>
+
+        </header>
+
+        <p id="status" role="status">
+            AIモデルを読み込み中...
+        </p>
+
+        <!-- 撮影画像の表示 -->
+        <div id="canvas-container"></div>
+
+        <!-- 操作ボタン -->
+        <div class="actions">
+
+            <button id="camera-button"
+                    class="primary-button"
+                    disabled>
+                📷 エリンギを撮影する
+            </button>
+
+            <button id="gallery-button"
+                    class="secondary-button"
+                    disabled>
+                写真から選ぶ
+            </button>
+
+        </div>
+
+        <!-- カメラ撮影用 -->
+        <input
+            type="file"
+            id="camera-input"
+            accept="image/*"
+            capture="environment"
+            hidden
+            disabled
+        >
+
+        <!-- 写真選択用 -->
+        <input
+            type="file"
+            id="image-input"
+            accept="image/*"
+            hidden
+            disabled
+        >
+
+		<section id="detector-result" hidden>
+    		<div class="detector-emoji">🤔</div>
+
+    		<h2>エリンギじゃなさそうですね。</h2>
+
+			<p id="detector-message">
+				AIの判定は合っていますか？
+			</p>
+
+			<div id="detector-actions">
+				<button id="confirm-negative">
+					そうだよ！
+				</button>
+
+				<button id="correct-positive">
+					いや、エリンギだよ！
+				</button>
+			</div>
+		</section>
+
+        <!-- 診断結果 -->
+        <section id="result" hidden>
+
+            <p class="result-label">
+                仲良し度
+            </p>
+
+            <h2 id="score">--%</h2>
+
+            <div class="score-track">
+                <div id="score-bar"></div>
+            </div>
+
+            <p id="comment">
+                どんなエリンギに出会えるかな？
+            </p>
+
+            <p id="inference-time"></p>
+
+			<div id="feedback-section" hidden>
+
+				<hr class="feedback-divider">
+
+				<h3>あなたはどう思いますか？</h3>
+
+				<p class="feedback-description">
+					あなたが感じた仲良し度を教えてね！
+				</p>
+
+				<div id="rating-buttons">
+
+					<button class="rating-button" data-rating="0">
+						<span class="rating-emoji">😢</span>
+						<span>0%</span>
+					</button>
+
+					<button class="rating-button" data-rating="0.25">
+						<span class="rating-emoji">😕</span>
+						<span>25%</span>
+					</button>
+
+					<button class="rating-button" data-rating="0.5">
+						<span class="rating-emoji">😐</span>
+						<span>50%</span>
+					</button>
+
+					<button class="rating-button" data-rating="0.75">
+						<span class="rating-emoji">😊</span>
+						<span>75%</span>
+					</button>
+
+					<button class="rating-button" data-rating="1">
+						<span class="rating-emoji">🥰</span>
+						<span>100%</span>
+					</button>
+
+				</div>
+
+				<div class="rating-labels">
+					<span>仲良くない</span>
+					<span>とても仲良し</span>
+				</div>
+
+				<p id="feedback-message" role="status"></p>
+
+				<button id="report-not-eringi">
+					そもそもエリンギじゃないよ！
+				</button>
+
+			</div>
+
+        </section>
+
+
+		<section id="submission-section" hidden>
+
+			<h3>AIの成長に協力する</h3>
+
+			<p class="submission-description">
+				あなたの評価をAIの改善に役立てます。
+				データの提供は任意です。
+			</p>
+
+			<label class="consent-label">
+
+				<input
+					type="checkbox"
+					id="feedback-consent"
+				>
+
+				<span>
+					AIの改善のため、画像と評価データを
+					提供することに同意します。
+				</span>
+
+			</label>
+
+			<p class="privacy-note">
+				人物や個人情報が写っている画像は
+				送信しないでください。
+			</p>
+
+			<div id="turnstile-container"></div>
+
+			<button id="submit-feedback" disabled>
+				評価を送信する
+			</button>
+
+			<p id="submission-message" role="status"></p>
+
+		</section>
+
+
+        <footer>
+
+            <p>画像はあなたの端末内で解析されます。</p>
+
+            <p>ERINGI FRIENDSHIP AI · Ver. 0.5</p>
+
+        </footer>
+
+    </main>
+
+    <script src="sketch.js"></script>
+
+</body>
+
+</html>

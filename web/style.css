@@ -1,0 +1,453 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+
+    background: #fff8ed;
+    color: #654a34;
+
+    font-family: -apple-system,
+                 BlinkMacSystemFont,
+                 "Hiragino Sans",
+                 sans-serif;
+
+    text-align: center;
+}
+
+main {
+    max-width: 420px;
+    margin: auto;
+}
+
+/* ヘッダー */
+
+header {
+    margin-bottom: 14px;
+}
+
+.logo {
+    font-size: 34px;
+    margin-top: 8px;
+}
+
+h1 {
+    font-size: 26px;
+    margin: 8px 0;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #987c61;
+    margin: 6px 0;
+}
+
+/* AIの状態表示 */
+
+#status {
+    font-size: 12px;
+    color: #987c61;
+    margin: 12px 0;
+}
+
+#status[data-state="ready"] {
+    color: #67866b;
+}
+
+#status[data-state="error"] {
+    color: #b95757;
+}
+
+/* 画像表示 */
+
+#canvas-container {
+    margin: 12px auto;
+}
+
+canvas {
+    display: block;
+    margin: auto;
+
+    max-width: 100%;
+    height: auto !important;
+
+    border-radius: 20px;
+}
+
+/* 操作ボタン */
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin: 16px 0;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+
+    font-size: 16px;
+    font-weight: bold;
+    font-family: inherit;
+
+    border-radius: 16px;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.primary-button {
+    background: #89684b;
+    color: white;
+    border: none;
+}
+
+.secondary-button {
+    background: transparent;
+    color: #89684b;
+    border: 1.5px solid #c9b59d;
+}
+
+button:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* 診断結果 */
+
+#result {
+    background: white;
+
+    border-radius: 24px;
+    padding: 20px;
+    margin: 18px 0;
+
+    box-shadow: 0 4px 20px
+                rgba(100, 74, 52, 0.06);
+}
+
+.result-label {
+    font-size: 14px;
+    color: #987c61;
+    margin: 0;
+}
+
+#score {
+    font-size: 68px;
+    font-weight: 800;
+    color: #d87880;
+
+    margin: 8px 0;
+}
+
+.score-track {
+    height: 10px;
+    background: #f2e4dc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#score-bar {
+    height: 100%;
+    width: 0%;
+
+    background: linear-gradient(
+        90deg,
+        #e8b3a1,
+        #d87880
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.8s ease;
+}
+
+#comment {
+    font-size: 17px;
+    font-weight: bold;
+
+    margin: 16px 0 8px;
+}
+
+#inference-time {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 0;
+}
+
+/* フッター */
+
+footer {
+    margin-top: 20px;
+    padding-bottom: 20px;
+
+    font-size: 11px;
+    color: #987c61;
+}
+
+/* エリンギ識別結果 */
+
+[hidden] {
+    display: none !important;
+}
+
+#detector-result {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 16px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.detector-emoji {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+#detector-result h2 {
+    font-size: 20px;
+    color: #654a34;
+}
+
+#detector-message {
+    font-size: 15px;
+    color: #887766;
+    margin: 16px 0;
+}
+
+#detector-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#detector-actions button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#confirm-negative {
+    background: #f3eee7;
+    color: #654a34;
+    border: 1px solid #d8cbbb;
+}
+
+#correct-positive {
+    background: #79583e;
+    color: white;
+    border: none;
+}
+
+
+/* ==============================
+   ユーザー評価
+============================== */
+
+#feedback-section {
+    margin-top: 24px;
+}
+
+.feedback-divider {
+    border: none;
+    border-top: 1px solid #e8ded3;
+    margin: 24px 0;
+}
+
+#feedback-section h3 {
+    font-size: 18px;
+    color: #654a34;
+    margin-bottom: 8px;
+}
+
+.feedback-description {
+    font-size: 13px;
+    color: #887766;
+    margin-bottom: 16px;
+}
+
+#rating-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.rating-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 12px 2px;
+
+    background: #fff8ef;
+    color: #654a34;
+
+    border: 2px solid transparent;
+    border-radius: 12px;
+
+    font-size: 12px;
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.rating-emoji {
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.rating-button:active {
+    transform: scale(0.95);
+}
+
+.rating-button.selected {
+    background: #f4d9c9;
+    border-color: #b88b70;
+}
+
+.rating-labels {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 11px;
+    color: #998877;
+
+    margin-top: 8px;
+}
+
+#feedback-message {
+    font-size: 14px;
+    color: #52835c;
+    min-height: 20px;
+    margin: 14px 0;
+}
+
+#report-not-eringi {
+    width: 100%;
+
+    background: transparent;
+    color: #887766;
+
+    border: 1px solid #d8cbbb;
+    border-radius: 12px;
+
+    padding: 12px 8px;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   フィードバック送信
+============================== */
+
+#submission-section {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 16px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+#submission-section h3 {
+    color: #654a34;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.submission-description {
+    font-size: 13px;
+    color: #887766;
+    line-height: 1.6;
+}
+
+.consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
+
+    background: #fff8ef;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 16px 0 10px;
+
+    cursor: pointer;
+}
+
+#feedback-consent {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: #79583e;
+}
+
+.privacy-note {
+    font-size: 11px;
+    color: #998877;
+    line-height: 1.5;
+}
+
+#submit-feedback {
+    width: 100%;
+    padding: 14px;
+
+    background: #79583e;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+#submit-feedback:disabled {
+    background: #d8d0c6;
+    color: #ffffff;
+    cursor: not-allowed;
+}
+
+#submission-message {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #52835c;
+    margin-top: 12px;
+}
+
+#submission-message[data-state="error"] {
+    color: #b94a48;
+}
+
+/* Cloudflare Turnstile */
+
+#turnstile-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 12px;
+}
