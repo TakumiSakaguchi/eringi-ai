@@ -1,9 +1,15 @@
-
 # 🍄 Eringi Friendship AI | 仲良しエリンギAI
 
 A browser-based AI application that estimates the perceived friendliness of king oyster mushrooms and collects voluntary human feedback.
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_the_App-2ea44f?style=for-the-badge)](https://takumisakaguchi.github.io/eringi-ai/web/)
+
+**Try the app / アプリを体験する**
+
+https://takumisakaguchi.github.io/eringi-ai/web/
+
 [English](#english) | [日本語](#日本語)
+
 
 ---
 
